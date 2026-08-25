@@ -26,9 +26,13 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Test Python files
+      - name: Test ML model
         run: |
-          python -m compileall api src
+          python -m pytest tests/test_model.py -s
+
+      - name: Validate Python files
+        run: |
+          python -m compileall api src tests
 
       - name: Build Docker image
         run: |
