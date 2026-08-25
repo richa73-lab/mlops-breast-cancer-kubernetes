@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: breast-cancer-deployment
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: breast-cancer-api
+
+  template:
+    metadata:
+      labels:
+        app: breast-cancer-api
+
+    spec:
+      containers:
+        - name: breast-cancer-container
+          image: breast-cancer-api:latest
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - containerPort: 8000
+            
